@@ -485,6 +485,28 @@
       .price-card{margin-bottom:32px}
     }
     @media (max-width:600px){ #closing .btn-outline{margin-left:0;margin-top:14px} }
+    /* ===== three pricing cards (Dec 19) ===== */
+    .price-grid{grid-template-columns:repeat(3,1fr);column-gap:26px}
+    .price-card{padding:36px 30px}
+    .price-card.c{background:linear-gradient(150deg,#13284a 0%,var(--navy) 55%,#2a2140 130%);border:1px solid rgba(201,168,76,.35)}
+    .price-card .pc-price{font-size:3.1rem}
+    .price-card .pc-price2{font-size:1.6rem}
+    .pc-tag{font-family:var(--ff-display);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);background:var(--gold);display:inline-block;padding:4px 9px;border-radius:2px;margin-bottom:12px}
+    .pc-terms p{margin:0 0 10px}
+    .pc-terms p:last-child{margin-bottom:0}
+    .incl-c{margin-top:16px;padding:14px 18px;background:var(--parch);border-left:4px solid var(--gold);border-radius:4px;color:var(--navy);line-height:1.7;font-size:.93rem}
+    .agr-note{font-size:.85rem;color:var(--navy);margin-top:14px;text-align:center}
+    .agr-note a{color:var(--crimson);text-decoration:underline}
+    @media (max-width:1120px) and (min-width:761px){
+      .price-grid{grid-template-columns:repeat(2,1fr);column-gap:28px}
+      .price-card{margin-bottom:28px}
+      .price-card.c{grid-column:1 / -1;justify-self:center;width:calc(50% - 14px)}
+    }
+    @media (max-width:760px){
+      .price-grid{grid-template-columns:1fr}
+      .price-card{margin-bottom:28px;padding:30px 24px}
+      .price-card.c{width:auto}
+    }
   </style>
 </head>
 <body>
@@ -1018,7 +1040,7 @@
       <!-- AUTHOR: Cynthia Duckworth -->
       <article class="author-card fade-up" style="transition-delay:.45s" data-open="dlg-cynthia">
         <div class="author-card-photo">
-          <div class="portrait-circle"><img id="photoCynthia" src="images/img-16-e07487e0c6.jpg" alt="Cynthia Duckworth" loading="lazy"></div>
+          <div class="portrait-circle"><img id="photoCynthia" src="images/cynthia-duckworth-600.jpg" srcset="images/cynthia-duckworth-600.jpg 600w, images/cynthia-duckworth-1200.jpg 1200w" sizes="(max-width:640px) 70vw, 260px" width="600" height="600" alt="Cynthia Duckworth, author" loading="lazy" style="object-position:50% 32%;"></div>
         </div>
         <div class="author-card-body">
           <h3 class="author-card-name">Cynthia Duckworth</h3>
@@ -1362,7 +1384,7 @@
   <button type="button" class="dlg-close" data-close aria-label="Close">&times;</button>
   <div class="dlg-grid">
     <div>
-      <div class="portrait-circle dlg-portrait"><img data-src-from="photoCynthia" alt="Cynthia Duckworth"></div>
+      <div class="portrait-circle dlg-portrait"><img data-src-from="photoCynthia" alt="Cynthia Duckworth, author" style="object-position:50% 32%;"></div>
     </div>
     <div class="author-info">
       <p class="eyebrow">About the Author</p>
@@ -1631,10 +1653,11 @@
     <!-- Two ways to publish -->
     <div id="pricing" class="fade-up" style="text-align:center;margin-bottom:44px;scroll-margin-top:100px;">
       <p class="eyebrow">Pricing</p>
-      <h3 class="sec-title" style="margin-bottom:14px;">Two Ways to Publish Your Book</h3>
-      <p style="color:var(--text-lite);max-width:660px;margin:0 auto;line-height:1.8;">Choose the option that fits your goals. Both include our standard publishing package for one book, and you retain ownership of your work.</p>
-      <div class="dl-row"><a href="PSPress-Publishing-Options.pdf" download="PSPress Publishing Options.pdf" class="btn btn-dl" aria-label="Download Publishing Options, PDF, 2 pages">Download Publishing Options (PDF)</a></div>
-      <p class="dl-note">Review it at your convenience or share it with your family before you decide.</p>
+      <h3 class="sec-title" style="margin-bottom:14px;">Three Ways to Publish Your Book</h3>
+      <p style="color:var(--text-lite);max-width:660px;margin:0 auto;line-height:1.8;">Choose the option that fits your goals. All options cover one book, and you retain ownership of your work. Options A and B include our full publishing package; Option C is for accepted, publication-ready projects.</p>
+      <div class="dl-row"><a href="PSPress-Publishing-Options.pdf" download="PSPress Publishing Options.pdf" class="btn btn-dl" aria-label="Download Publishing Options, PDF, 2 pages">Download Publishing Options (PDF)</a><a href="PSPress-Publishing-Services-Agreement.pdf" target="_blank" rel="noopener" class="btn btn-outline" style="color:var(--navy);border-color:var(--navy);" aria-label="Review the Publishing Services Agreement, PDF, 4 pages, opens in a new tab">Review the Agreement (PDF)</a></div>
+      <p class="dl-note">Review them at your convenience or share them with your family before you decide.</p>
+      <p class="agr-note">All publishing services are subject to the signed Publishing Services Agreement with MJHW Strategies, LLC, doing business as Patriot Scholar Press.</p>
     </div>
 
     <div class="price-grid fade-up">
@@ -1684,11 +1707,35 @@
         </div>
         <a href="mailto:books@patriotscholarpress.com?subject=Publishing%20Option%20B%20-%20Publishing%20%26%20Marketing%20Partnership" class="btn btn-gold">Ask About Option B</a>
       </div>
+      <div class="price-card c">
+        <div class="pc-head">
+          <p class="pc-option">Option C</p>
+          <h4 class="pc-title">Publishing Imprint Partnership</h4>
+          <div class="pc-price">$250<span> upfront</span></div>
+          <div class="pc-price2">+ $14.99<span> per month for 12 months</span></div>
+          <p class="pc-total" style="margin-top:16px;">First-year total: $429.88. A 12-month initial term applies, subject to the Publishing Services Agreement.</p>
+          <p class="pc-sub" style="margin-top:6px;">Already written your book? Give it a professional publishing home under Patriot Scholar Press.</p>
+        </div>
+        <ul class="pc-list">
+          <li>Publication under the Patriot Scholar Press imprint, subject to acceptance and technical review</li>
+          <li>One publisher-assigned paperback ISBN, registration, and metadata assistance</li>
+          <li>Amazon KDP setup and paperback/Kindle publication assistance using author-supplied files</li>
+          <li>Author profile and book listing, Author Network marketing opportunities, and consideration for direct book purchases</li>
+          <li>Authors retain copyright and 100% of platform royalties</li>
+        </ul>
+        <div class="pc-terms">
+          <strong>Publication-ready books only</strong>
+          <p>You supply the finished, edited files. See <a href="#option-c-requirements">What Option C authors supply</a> below.</p>
+          <strong>After the first 12 months</strong>
+          <p>Starting in month 13, optional renewals remain $14.99 per month with the author&rsquo;s express authorization. To cancel future renewals, send a cancellation email to <a href="mailto:books@patriotscholarpress.com?subject=Cancel%20Author%20Network%20Renewal">books@patriotscholarpress.com</a> before the next billing date. No new fixed-term commitment applies.</p>
+        </div>
+        <a href="mailto:books@patriotscholarpress.com?subject=Publishing%20Option%20C%20-%20Imprint%20Partnership" class="btn btn-gold">Apply for Option C</a>
+      </div>
     </div>
 
     <div class="incl-panel fade-up">
-      <p class="eyebrow">Options A and B</p>
-      <h3>Included in Both Plans</h3>
+      <p class="eyebrow">Full Publishing Package</p>
+      <h3>Included in Options A and B</h3>
       <ul class="check-list">
         <li>Initial consultation, project coordination, and manuscript guidance</li>
         <li>Copyediting and proofreading within agreed scope (one book, up to 60,000 words)</li>
@@ -1703,17 +1750,24 @@
       <p class="incl-extras"><strong>Not included:</strong> print copies, shipping, rights permissions, and work outside the agreed scope. A standard hardcover edition, including an additional ISBN, is $149. Extensive editing, manuscripts above 60,000 words, complex layouts, audiobooks, and other extras are quoted separately. Additional approved revisions beyond the included rounds are $75 per hour.</p>
     </div>
 
+    <div class="incl-panel fade-up" id="option-c-requirements" style="scroll-margin-top:100px;">
+      <p class="eyebrow">Option C &middot; Publishing Imprint Partnership</p>
+      <h3>What Option C Authors Supply</h3>
+      <p style="color:var(--text);line-height:1.85;margin-bottom:14px;">Authors must supply a professionally edited and proofread manuscript, print-ready interior and full-cover PDFs, a Kindle-ready EPUB and cover, metadata, a biography, a book description, and any necessary rights and disclosures.</p>
+      <p class="incl-extras">Option C includes a technical and suitability review, one paperback ISBN, metadata and KDP publication assistance, and Author Network marketing. No editing, cover design, typesetting, or substantial repairs are included; additional work is quoted separately and requires written approval. Every project is reviewed for suitability before acceptance. No minimum book purchase, sales, or exposure is guaranteed.</p>
+    </div>
+
     <div class="own-panel network fade-up">
       <p class="eyebrow" style="color:var(--gold-l);">Continued Marketing</p>
       <h3>Patriot Scholar Author Network</h3>
-      <p style="margin-bottom:0;">The Patriot Scholar Author Network is our continuing marketing program for authors. Members receive an author profile and a book listing on the Patriot Scholar Press website, along with selected promotional opportunities, our author newsletters, and consideration for book fairs and other events we attend. Option B includes the first 12 months. After that, membership continues at $14.99 per month only with your renewal authorization.</p>
+      <p style="margin-bottom:0;">The Patriot Scholar Author Network is our continuing marketing program for authors. Members receive an author profile and a book listing on the Patriot Scholar Press website, along with selected promotional opportunities, our author newsletters, and consideration for book fairs and other events we attend. Options B and C include the first 12 months. After that, membership continues at $14.99 per month only with your renewal authorization.</p>
       <p class="network-note">The Author Network does not guarantee sales, paid advertising, placement at any specific event, retail distribution, or exposure.</p>
     </div>
 
     <div class="earn-panel fade-up">
-      <p class="eyebrow">For Option B Authors</p>
+      <p class="eyebrow">For Option B and C Authors</p>
       <h3>Earn From Copies We Purchase</h3>
-      <p>Patriot Scholar Press may purchase finished books directly from participating Option B authors at documented printing cost plus $5 per copy. Each purchase is agreed in writing, in mutually agreed quantities, based on anticipated demand, the book&rsquo;s suitability, and inventory needs. There is no mandatory initial order, no fixed quantity, and no guaranteed purchase.</p>
+      <p>Patriot Scholar Press may purchase finished books directly from participating Option B and C authors at documented printing cost plus $5 per copy. Each purchase is agreed in writing, in mutually agreed quantities, based on anticipated demand, the book&rsquo;s suitability, and inventory needs. There is no mandatory initial order, no fixed quantity, and no guaranteed purchase.</p>
       <div class="earn-example"><strong>For example,</strong> if a book costs $4 to print, we pay $9 per copy. An agreed order of ten copies would pay the author $90, or $50 above printing cost. Shipping is arranged separately.</div>
       <p style="margin-bottom:0;">Purchased copies become Patriot Scholar Press inventory for resale through our website and events. No additional royalty is paid on the resale of these copies.</p>
     </div>
@@ -1724,7 +1778,7 @@
     </div>
 
     <p class="ready-line fade-up">Ready to begin? Email <a href="mailto:books@patriotscholarpress.com?subject=Publishing%20Consultation%20Request">books@patriotscholarpress.com</a> to schedule a publishing consultation.</p>
-    <p class="fine-print fade-up">Packages cover one book of up to 60,000 words. Full terms are set out in the executed Publishing Services Agreement. Marketing participation does not guarantee sales, income, or placement at any event. Publication timing depends on manuscript readiness, author approvals, and platform review.</p>
+    <p class="fine-print fade-up">Options A and B cover one book of up to 60,000 words; Option C covers one accepted, publication-ready book. Full terms are set out in the executed Publishing Services Agreement. Marketing participation does not guarantee sales, income, or placement at any event. Publication timing depends on manuscript readiness, author approvals, and platform review.</p>
 
     <div style="height:70px"></div>
 
